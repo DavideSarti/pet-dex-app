@@ -1,8 +1,9 @@
-export type HealthLogType = "feeding" | "meds" | "vet" | "shed" | "substrate" | "water"
+export type HealthLogType = "feeding" | "meds" | "vet" | "shed" | "substrate" | "water" | "note"
 
 export interface HealthLogEntry {
   id: string
   type: HealthLogType
+  date?: string
   text: string
 }
 
@@ -22,6 +23,7 @@ export interface Prescription {
 }
 
 export interface WeightEntry {
+  id?: string
   date: string   // ISO YYYY-MM-DD
   value: number  // grams
 }
@@ -30,7 +32,16 @@ export type AnimalSex = "MALE" | "FEMALE" | "?"
 
 export type BeetleStage = "EGG" | "LARVA" | "PUPA" | "ADULT"
 
+export type GeckoColors = Record<"body" | "belly" | "eyes" | "spots", string>
+
+export type HabitatName = "desert" | "forest" | "coast" | "alpine" | "night" | "plain"
+
 export interface AnimalProfile {
+  habitatBackground?: HabitatName
+  hidePicture?: boolean
+  colors?: Partial<Record<"skin" | "belly" | "eyes" | "dots", string>>
+  geckoColors?: GeckoColors
+  usePhoto?: boolean
   id: string
   dexNumber: number      // incremental: 1, 2, 3...
   name: string

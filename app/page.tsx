@@ -1,9 +1,5 @@
-import { GeckoDexApp } from "@/components/gecko-dex/gecko-dex-app"
+﻿import { Dashboard } from "../components/modern/dashboard"
 
 export default function Page() {
-  return (
-    <main>
-      <GeckoDexApp />
-    </main>
-  )
+  return <Dashboard />
 }
