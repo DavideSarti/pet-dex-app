@@ -1,44 +1,27 @@
-import type { Metadata, Viewport } from 'next'
-import { Press_Start_2P } from 'next/font/google'
-
-import './globals.css'
-import { RegisterSW } from '@/components/register-sw'
-
-const pressStart2P = Press_Start_2P({
-  weight: '400',
-  subsets: ['latin'],
-  variable: '--font-pixel',
-})
+import type { Metadata, Viewport } from "next"
+import { RegisterSW } from "@/components/register-sw"
+import "./modern.css"
 
 export const metadata: Metadata = {
-  title: 'HERP-DEX',
-  description: 'Retro 8-bit Pet Tracker - Gotta Track Em All!',
-  manifest: '/manifest.json',
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: 'black-translucent',
-    title: 'HERP-DEX',
-  },
-  icons: {
-    icon: '/icons/icon-192x192.png',
-    apple: '/icons/icon-512x512.png',
-  },
+  title: "HerpDex",
+  description: "Keep a care journal for your pets on this device.",
+  manifest: "/manifest.json",
+  appleWebApp: { capable: true, statusBarStyle: "default", title: "HERP-DEX" },
+  icons: { icon: "/icons/icon-192x192.png", apple: "/icons/icon-512x512.png" },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0f380f',
-  width: 'device-width',
+  themeColor: "#f6f8f5",
+  width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${pressStart2P.variable} font-mono antialiased`}>
+      <body>
         <RegisterSW />
         {children}
       </body>
